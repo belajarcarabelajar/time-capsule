@@ -74,6 +74,8 @@ export async function handleStoryRequest(request, env, deps = {}) {
   const tokens = {
     input_tokens: result.usage?.input_tokens,
     output_tokens: result.usage?.output_tokens,
+    cache_creation_input_tokens: result.usage?.cache_creation_input_tokens,
+    cache_read_input_tokens: result.usage?.cache_read_input_tokens,
   };
 
   if (result.ok) {

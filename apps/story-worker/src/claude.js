@@ -41,6 +41,8 @@ function interpretMessage(message) {
   const usage = {
     input_tokens: message.usage?.input_tokens,
     output_tokens: message.usage?.output_tokens,
+    cache_creation_input_tokens: message.usage?.cache_creation_input_tokens,
+    cache_read_input_tokens: message.usage?.cache_read_input_tokens,
   };
   if (message.stop_reason === "refusal") return { ok: false, refused: true, usage };
   if (message.stop_reason === "max_tokens") return { ok: false, reason: "max_tokens", usage };
