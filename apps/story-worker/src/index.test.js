@@ -386,6 +386,26 @@ describe("logging", () => {
     }
   });
 
+test("logs prompt-cache token counts so cache hits are visible", async () => {
+    await send(
+      storyRequest(),
+      makeEnv(),
+      fakeFetch(
+        message({
+          usage: { input_tokens: 10, output_tokens: 20, cache_creation_input_tokens: 1200, cache_read_input_tokens: 3400 },
+        }),
+      ),
+    );
+
+    const entry = JSON.parse(loggedLines()[0]);
+    expect(entry).toMatchObject({
+      event: "story",
+      status: 200,
+      cache_creation_input_tokens: 1200,
+      cache_read_input_tokens: 3400,
+    });
+  });
+
   test("logs the reason and spent tokens for a max_tokens failure", async () => {
     await send(storyRequest(), makeEnv(), fakeFetch(message({ stop_reason: "max_tokens", usage: { input_tokens: 10, output_tokens: 16000 } })));
 
